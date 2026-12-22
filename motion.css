@@ -1,0 +1,69 @@
+[hidden]{display:none!important}
+:root{--blue:#7baaff}
+.art{z-index:0;background:radial-gradient(ellipse closest-side,#14214b80,transparent)}
+.art canvas{display:block;width:100%;height:100%;position:absolute;inset:0}
+.art:has(.controls[hidden]){background:url("assets/knot.webp") center/contain no-repeat}
+.intro{pointer-events:none;z-index:1;position:relative}
+.intro>*{pointer-events:auto;width:fit-content}
+.intro{animation:rise .85s both}
+h1 span{color:#e47bff}
+.controls{position:absolute;bottom:5%;right:11%;display:flex;align-items:center;gap:8px}
+.controls button,.filters button{border:1px solid #303746;background:#101420c9;border-radius:50px;min-height:38px;padding:0 15px}
+.controls button{font:12px Consolas,monospace;text-transform:uppercase;letter-spacing:.08em}
+#pause{width:38px;padding:0;font-size:16px}
+#cycle span+span{margin-left:8px;color:#91ccff}
+#projects{padding-bottom:64px}
+sup{font:15px Consolas,monospace;color:var(--blue);letter-spacing:0}
+.filters{display:flex;gap:6px;font-size:14px;color:var(--muted)}
+.filters [aria-pressed=true],.controls button:hover{background:#182d50;border-color:#437cd5;color:#d7edff}
+.cards article{background:#0e111a;animation:rise .62s backwards}
+.cards article:nth-child(3n+2){animation-delay:.07s}
+.cards article:nth-child(3n){animation-delay:.14s}
+.cards article small{color:var(--light)}
+.cards article:hover,.cards article:focus-within{border-color:var(--light);box-shadow:0 0 28px color-mix(in srgb,var(--light) 9%,transparent)}
+.cards article:hover button{color:var(--light)}
+article:has(.emblem)>img{display:none}
+.info{border-top:1px solid var(--line)}
+.emblem{position:relative;aspect-ratio:1.8;overflow:hidden;background:#0c0c20;color:var(--light);isolation:isolate}
+.emblem:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,transparent 14%,color-mix(in srgb,var(--accent) 13%,transparent) 33%,transparent 60%),radial-gradient(#fff3 .6px,transparent 1px) 3px 2px / 51px 43px,radial-gradient(#fff2 .5px,transparent 1px) 8px 4px / 32px 27px}
+.horizon{position:absolute;inset:60% -40% -45%;transform:perspective(90px) rotateX(56deg);transform-origin:top;background:linear-gradient(90deg,currentColor 1px,transparent 1px),linear-gradient(currentColor 1px,transparent 1px);background-size:36px 20px;opacity:.23;mask-image:linear-gradient(transparent,#000 15%);animation:flow 2.4s linear infinite}
+.emblem svg{position:absolute;width:100%;height:100%;inset:0;stroke:currentColor;stroke-linecap:butt;filter:drop-shadow(0 0 4px color-mix(in srgb,currentColor 58%,transparent));transition:transform .5s}
+article:hover .emblem svg{transform:scale(1.08)}
+.emblem svg g{stroke-linecap:inherit}
+.emblem svg g g{stroke-linecap:round}
+.orbit{animation:spin 13s linear infinite}
+.reverse{animation:spin 9s linear infinite reverse}
+.beat{animation:pulse 1.7s ease-in-out infinite alternate}
+.page{animation:page 3s ease-in-out infinite}
+.scan{animation:scan 2s ease-in-out infinite alternate}
+.look{animation:look 5s infinite}
+.chart{stroke-dasharray:120;animation:draw 3s ease-in-out infinite}
+article:not(.onscreen) .emblem *,body:has(dialog[open]) article .emblem *{animation-play-state:paused}
+#story>img{height:auto;object-fit:contain}
+#story .simulation img{height:auto;margin:20px 0 8px}
+.simulation,.links a{color:var(--blue);font-size:15px}
+.links{display:flex;gap:18px;margin-top:20px}
+dialog form{z-index:1}
+dialog[open]{animation:rise .3s both}
+.paused *{animation:none!important;transition:none!important}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes flow{to{background-position:0 20px}}
+@keyframes pulse{to{transform:scale(1.18);opacity:.55}}
+@keyframes page{0%,20%,100%{transform:scaleX(1)}65%,80%{transform:scaleX(-1)}}
+@keyframes scan{from{transform:translateY(-25px)}to{transform:translateY(25px)}}
+@keyframes look{0%,35%,100%{transform:translateX(0)}40%,59%{transform:translateX(9px)}65%,92%{transform:translateX(-9px)}}
+@keyframes draw{0%{stroke-dashoffset:120}55%,100%{stroke-dashoffset:0}}
+@media(max-width:1050px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+ .heading{align-items:start;flex-direction:column;gap:18px}
+ .filters{font-size:13px;flex-wrap:wrap}
+ .filters button{padding:0 11px}
+ .art{height:min(89vw,440px)}
+ .art canvas{height:92%}
+ .controls{right:5%;bottom:0}
+ .intro{padding-top:32px}
+ .cards{grid-template-columns:1fr}
+}
+@media(max-width:360px){.filters button{padding:0 8px}}
+@media(prefers-reduced-motion:reduce){.intro,.cards article,dialog[open]{animation:none}}
